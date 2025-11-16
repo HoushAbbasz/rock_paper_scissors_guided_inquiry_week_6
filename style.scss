@@ -1,0 +1,133 @@
+$primary-color: #4CAF50;
+$primary-dark: #3d8c41;
+$background: #e9f5ee;
+$game-background: #ffff;
+$text-color: #222;
+$border-radius: 12px;
+$transition: 0.25s;
+$shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: $background;
+    color: $text-color;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Poppins", sans-serif;
+}
+
+.game {
+    background: $game-background;
+    padding: 30px 40px;
+    border-radius: $border-radius;
+    box-shadow: $shadow;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+
+    &__title {
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+        color: $primary-color;
+    }
+
+    &__input {
+        padding: 12px;
+        width: 100%;
+        border: 2px solid $primary-color;
+        border-radius: $border-radius;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        outline: none;
+    }
+
+    &__buttons {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    &__btn {
+        flex: 1;
+        padding: 12px 0;
+        border: none;
+        border-radius: $border-radius;
+        background: $primary-color;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background $transition, transform $transition;
+
+        &:hover {
+            background: $primary-dark;
+            transform: translateY(-2px);
+        }
+
+        &:active {
+            transform: translateY(1px);
+        }
+
+        &--reset {
+            background: #d33939;
+
+            &:hover {
+                background: #b82f2f;
+            }
+        }
+    }
+
+    &__result {
+        white-space: pre-line;
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $primary-dark;
+        min-height: 28px;
+    }
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+    gap: 12px;
+
+    &__score {
+        background: $background;
+        padding: 12px 18px;
+        border-radius: $border-radius;
+        font-weight: bold;
+        color: $primary-dark;
+        min-width: 90px;
+        box-shadow: $shadow;
+    }
+}
+
+/* responsiveness if the screen 480px or smaller,
+makes the game vertical, have a smaller title font, and decreases/squares out 
+the padding */
+
+@media (max-width: 480px) {
+
+    .game {
+        padding: 20px;
+
+        &__title {
+            font-size: 1.5rem;
+        }
+
+        &__buttons {
+            flex-direction: column;
+        }
+    }
+}
+

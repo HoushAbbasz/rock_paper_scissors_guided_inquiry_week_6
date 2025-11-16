@@ -1,0 +1,110 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #e9f5ee;
+  color: #222;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.game {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+.game__title {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  color: #4CAF50;
+}
+.game__input {
+  padding: 12px;
+  width: 100%;
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  outline: none;
+}
+.game__buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.game__btn {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  border-radius: 12px;
+  background: #4CAF50;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.1s;
+}
+.game__btn:hover {
+  background: #3d8c41;
+  transform: translateY(-2px);
+}
+.game__btn:active {
+  transform: translateY(1px);
+}
+.game__btn--reset {
+  background: #d33939;
+}
+.game__btn--reset:hover {
+  background: #b82f2f;
+}
+.game__result {
+  white-space: pre-line;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #3d8c41;
+  min-height: 28px;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+  gap: 12px;
+}
+.scoreboard__score {
+  background: #e9f5ee;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #3d8c41;
+  min-width: 90px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+/* responsiveness if the screen 480px or smaller,
+makes the game vertical, have a smaller title font, and decreases/squares out 
+the padding */
+@media (max-width: 480px) {
+  .game {
+    padding: 20px;
+  }
+  .game__title {
+    font-size: 1.5rem;
+  }
+  .game__buttons {
+    flex-direction: column;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
